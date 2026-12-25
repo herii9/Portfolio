@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-ssr/
+.vite/
+.vercel/
 *.local
 .env
 .env.*

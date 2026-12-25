@@ -513,17 +513,11 @@ Portfolio-/
 
   ### Tahap 4: Deploy ke Vercel & Tes Live
 
-**Files:**
-
-- Create: `vercel.json`
-
-- [ ] **Step 1: Tambah SPA rewrite di `vercel.json` & verifikasi build bersih**
-  - Buat `vercel.json` dengan rewrite `/(.*)` -> `/index.html` agar buka/refresh langsung di `/about` tidak mengembalikan 404.
-  - Jalankan `npm run build` -> pastikan 0 error dan folder `dist/` terbentuk bersih.
+- [ ] **Step 1: Verifikasi build**
+  - Jalankan `npm run build` -> pastikan 0 error dan folder `dist/` terbentuk.
 - [ ] **Step 2: Push ke GitHub & Deploy ke Vercel**
-  - Inisialisasi git (`git init`) jika belum ada, pastikan `.gitignore` mengabaikan `node_modules/` dan `dist/`.
+  - Pastikan `.gitignore` mengabaikan `node_modules/` dan `dist/`, lalu push ke repo.
   - Hubungkan repo ke Vercel (Framework Preset: Vite, Build Command: `npm run build`, Output Directory: `dist`).
 - [ ] **Step 3: Smoke test di URL produksi (desktop & HP fisik)**
-  - Tes Game #1 (orb) dan Game #2 (Match my tech stack) di layar sentuh HP asli (orb bisa diambil, kartu bisa dibalik, halaman tetap bisa di-scroll di luar arena).
-  - Tes buka langsung & refresh halaman `/about` di URL live.
-  - Tes buka semua link eksternal (GitHub, LinkedIn, Instagram, email, CV) dan preview Open Graph.
+  - Tes semua link eksternal (GitHub, LinkedIn, Instagram, email, CV) dan preview Open Graph.
+  - Tes tema, bahasa ID/EN, dan pop-up folder, termasuk di layar sentuh HP asli.
