@@ -29,7 +29,7 @@ Lenis. Tanpa backend; semua konten di `src/data/`.
 4. Perjalanan: Teknik Informatika UNRI, Bangkit Academy, Magang Diskominfo
    Rokan Hulu
 5. Tech Stack: Laravel, PHP, MySQL, Kotlin, React, Node.js, GitHub.
-6. Dua folder: Proyek (4), Sertifikat & Pendidikan (2)
+6. Dua folder: Proyek (4), Sertifikat (3)
 7. Footer: nama, "Built with: React, Motion, Lenis"
 
 ## Fitur
@@ -93,12 +93,13 @@ Indonesia. Saya senang membangun aplikasi yang menjawab kebutuhan nyata."
 - EyeWise: aplikasi Android yang dirancang untuk mendeteksi tanda-tanda kelelahan dari pemindaian mata pengguna.
   Peran, gambar, dan link: placeholder sampai diisi.
 
-## Data Sertifikat & Pendidikan
+## Data Sertifikat
 
-Item di folder Sertifikat & Pendidikan juga memiliki tampilan detail shared element (judul, institusi, tahun, gambar, dan tautan jika ada):
+Item di folder Sertifikat juga memiliki tampilan detail shared element (judul, institusi, tanggal terbit, gambar, dan tautan jika ada):
 
-- Bangkit Academy (Mobile Developer) — Institusi: Bangkit Academy; tahun, gambar, dan tautan (opsional): placeholder sampai diisi.
-- Teknik Informatika, Universitas Riau — Institusi: Universitas Riau; tahun, gambar, dan tautan (opsional): placeholder sampai diisi.
+- Bangkit Academy 2024 — Mobile Development (`cert-1.webp`) — Bangkit Academy (Google, GoTo, Traveloka), 10 Januari 2025.
+- Database Programming with SQL (`cert-2.webp`) — Oracle Academy, 5 Juni 2024.
+- Junior Web Developer / Pengembang Web Pratama (`cert-3.webp`) — BNSP · LSP Media Informatika, 19 Mei 2026.
 
 ## Non-fungsional
 

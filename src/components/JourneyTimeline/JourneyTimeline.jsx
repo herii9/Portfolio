@@ -42,36 +42,43 @@ export function JourneyTimeline({ items, reducedMotion, t }) {
 
   return (
     <section ref={sectionRef} id="journey" className="journey-section">
-      <h2 className="section-title">{t('journey.title')}</h2>
-      <div className="journey-track">
-        <span className="timeline-line-base" aria-hidden="true" />
-        <motion.span
-          className="timeline-line-fill"
-          aria-hidden="true"
-          style={{ scaleY: reducedMotion ? 1 : smoothProgress }}
-        />
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.15 }}
+      >
+        <h2 className="section-title">{t('journey.title')}</h2>
+        <div className="journey-track">
+          <span className="timeline-line-base" aria-hidden="true" />
+          <motion.span
+            className="timeline-line-fill"
+            aria-hidden="true"
+            style={{ scaleY: reducedMotion ? 1 : smoothProgress }}
+          />
 
-        {items.map((item, index) => {
-          const isActive = reducedMotion || activeSteps[index];
-          return (
-            <article
-              key={item.id}
-              className={`timeline-item${isActive ? ' is-active' : ''}`}
-            >
-              <span
-                className={`timeline-dot${isActive ? ' is-active' : ''}`}
-                aria-hidden="true"
-              />
-              <div className="timeline-header">
-                <h3 className="timeline-title">{t(item.titleKey)}</h3>
-                <span className="timeline-period">{t(item.periodKey)}</span>
-              </div>
-              <p className="timeline-org">{t(item.orgKey)}</p>
-              <p className="timeline-desc">{t(item.descKey)}</p>
-            </article>
-          );
-        })}
-      </div>
+          {items.map((item, index) => {
+            const isActive = reducedMotion || activeSteps[index];
+            return (
+              <article
+                key={item.id}
+                className={`timeline-item${isActive ? ' is-active' : ''}`}
+              >
+                <span
+                  className={`timeline-dot${isActive ? ' is-active' : ''}`}
+                  aria-hidden="true"
+                />
+                <div className="timeline-header">
+                  <h3 className="timeline-title">{t(item.titleKey)}</h3>
+                  <span className="timeline-period">{t(item.periodKey)}</span>
+                </div>
+                <p className="timeline-org">{t(item.orgKey)}</p>
+                <p className="timeline-desc">{t(item.descKey)}</p>
+              </article>
+            );
+          })}
+        </div>
+      </motion.div>
     </section>
   );
 }

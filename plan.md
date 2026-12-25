@@ -43,9 +43,10 @@ Lima kelas kasus tepi / mode kegagalan yang berisiko terjadi saat aplikasi dipak
 
 ## 1. Ringkasan Pemahaman Produk
 
-Website ini adalah **portfolio satu halaman untuk Heri Susilo** (*Fullstack & Mobile Developer · Pekanbaru, Indonesia*) yang ditujukan bagi perekrut, calon pemberi magang, dan calon kolaborator agar dapat mengenal profil, rekam jejak, kemampuan teknis, serta karya Heri secara cepat dan langsung menghubunginya.
+Website ini adalah **portfolio satu halaman untuk Heri Susilo** (_Fullstack & Mobile Developer · Pekanbaru, Indonesia_) yang ditujukan bagi perekrut, calon pemberi magang, dan calon kolaborator agar dapat mengenal profil, rekam jejak, kemampuan teknis, serta karya Heri secara cepat dan langsung menghubunginya.
 
 Halaman tersusun berurutan ke bawah dalam kolom terpusat selebar maksimal `640px`:
+
 1. **Bar Atas (F7–F12):** Muncul (fade + slide turun) setelah Header terlewati saat scroll dan hilang ketika kembali ke atas. Berisi avatar wajah SVG interaktif di kiri (mata mengikuti mouse/sentuhan, klik untuk kembali ke atas) dan 4 tombol aksi di kanan: ganti tema terang/gelap (F9), buka resume PDF ID/EN di tab baru (F10), buka email dengan subjek terisi (F11), dan ganti bahasa ID/EN (F12).
 2. **Header:** Avatar lingkaran `48px`, nama Heri Susilo (`20px`), dan subjudul profesi serta lokasi.
 3. **Bio:** Dua paragraf singkat perkenalan dan keterbukaan terhadap kerja, magang, atau kolaborasi (tersedia EN sebagai default dan ID).
@@ -60,6 +61,7 @@ Halaman tersusun berurutan ke bawah dalam kolom terpusat selebar maksimal `640px
 ## 2. Bagian yang Tidak Jelas, Bertentangan, atau Belum Ada Datanya
 
 ### A. Data yang Belum Tersedia (akan diisi placeholder sampai dilengkapi)
+
 1. **Kontak & Tautan Profil (Section 3 & F11):** URL GitHub, LinkedIn, Instagram, alamat email asli, serta teks subjek email default untuk tombol Chat (F11).
 2. **Detail Perjalanan (Section 4):** Tahun/periode, peran/program, dan deskripsi singkat untuk:
    - Teknik Informatika UNRI
@@ -76,19 +78,21 @@ Halaman tersusun berurutan ke bawah dalam kolom terpusat selebar maksimal `640px
 6. **Aset Visual / Figma:** `design.md` merujuk pada "frame Figma" sebagai acuan utama, namun file atau screenshot Figma tidak ada di repositori. Proporsi detail komponen (tata letak item timeline, sudut pratinjau folder, tampilan kartu grid) akan dirancang konsisten berdasarkan nilai numerik di `design.md`.
 
 ### B. Bagian yang Tidak Jelas / Perlu Konfirmasi
-1. **Avatar Header vs Avatar Bar Atas (Section 1, F7, F8):** Apakah avatar `48px` di Header juga menggunakan komponen SVG wajah interaktif yang matanya mengikuti kursor (sama seperti avatar `32px` di Bar Atas), atau Header memakai foto profil statis dan hanya Bar Atas yang memakai SVG wajah? *(Asumsi sementara di rencana: keduanya memakai `FaceAvatar` agar konsisten sebelum foto asli tersedia, mudah diganti bila diperlukan).*
-2. **Klik Kartu di Folder "Sertifikat & Pendidikan":** F5 menjelaskan shared element detail untuk *"Klik satu proyek"*. Apakah 2 kartu di folder **Sertifikat & Pendidikan** juga bisa diklik untuk membuka tampilan detail shared element dengan layout serupa, atau cukup tampil sebagai kartu grid dengan tautan eksternal? *(Asumsi sementara: mendukung klik detail yang sama agar pengalaman kedua folder konsisten, dengan field opsional).*
+
+1. **Avatar Header vs Avatar Bar Atas (Section 1, F7, F8):** Apakah avatar `48px` di Header juga menggunakan komponen SVG wajah interaktif yang matanya mengikuti kursor (sama seperti avatar `32px` di Bar Atas), atau Header memakai foto profil statis dan hanya Bar Atas yang memakai SVG wajah? _(Asumsi sementara di rencana: keduanya memakai `FaceAvatar` agar konsisten sebelum foto asli tersedia, mudah diganti bila diperlukan)._
+2. **Klik Kartu di Folder "Sertifikat & Pendidikan":** F5 menjelaskan shared element detail untuk _"Klik satu proyek"_. Apakah 2 kartu di folder **Sertifikat & Pendidikan** juga bisa diklik untuk membuka tampilan detail shared element dengan layout serupa, atau cukup tampil sebagai kartu grid dengan tautan eksternal? _(Asumsi sementara: mendukung klik detail yang sama agar pengalaman kedua folder konsisten, dengan field opsional)._
 3. **Ikon UI & Tech Stack tanpa Library Tambahan:** `PRD.md` tidak mencantumkan library ikon (seperti Lucide). Mengikuti aturan tanpa library tambahan, semua ikon UI (bulan, matahari, resume, chat, panah, X, sosial) akan dibuat sebagai inline SVG ringan di `src/components/Icons.jsx`. Mohon konfirmasi jika ingin tetap tanpa library ikon atau boleh menambah satu library ikon.
 4. **Sumber Font `"Source Serif 4"` & `"Inter"`:** Akan dimuat melalui Google Fonts `<link>` di `index.html` (`display=swap`) agar tidak menambah dependency npm. Mohon konfirmasi jika lebih memilih self-hosted font lokal.
 5. **Teks & Tautan Bio EN/ID:** Di `PRD.md`, Bio EN tertulis `"I'm open to jobs, internships, or collaboration? Say hi."` (menggunakan tanda tanya), sedangkan Bio ID menggunakan titik (`"Saya terbuka untuk kerja, magang, atau kolaborasi. Sapa saya."`). Apakah `"Say hi."` / `"Sapa saya."` diinginkan sebagai tautan interaktif (`mailto:` atau scroll ke Hubungi Saya) atau teks biasa? Dan apakah tanda tanya di EN dipertahankan persis atau dirapikan?
 6. **Penulisan `"Github"` vs `"GitHub"`:** Di Section 3 tertulis `GitHub`, sedangkan di Section 5 (Tech Stack) tertulis `Github`. Perlu konfirmasi apakah diseragamkan menjadi `GitHub`.
 
 ### C. Pertentangan Minor antara `PRD.md` dan `design.md`
+
 1. **Bar Atas `Sticky` (`design.md`) vs `Muncul setelah header terlewati, hilang saat di atas` (`PRD.md` F7):**
-   - `position: sticky` di dalam alur dokumen akan menyisakan ruang kosong `64px` di atas Header ketika bar sedang tersembunyi atau memicu loncatan layout (*layout shift*) saat di-mount/unmount.
+   - `position: sticky` di dalam alur dokumen akan menyisakan ruang kosong `64px` di atas Header ketika bar sedang tersembunyi atau memicu loncatan layout (_layout shift_) saat di-mount/unmount.
    - **Resolusi di rencana:** Menggunakan `position: fixed; top: 0; left: 0; right: 0; z-index: 40` yang dipicu `IntersectionObserver` pada `<header>`. Secara visual tetap menempel di atas (sticky feel) saat scroll melewati Header, dan benar-benar hilang tanpa celah saat berada di puncak halaman.
 2. **Cakupan Verifikasi "Selesai jika" di `PRD.md`:**
-   - Bagian "Selesai jika" hanya menuliskan *"F1 sampai F6 sudah dicoba di browser desktop dan mobile"*, padahal fitur di `PRD.md` mencakup **F1 sampai F12** ditambah syarat non-fungsional (360px, keyboard focus trap, reduced motion, WebP lazy load).
+   - Bagian "Selesai jika" hanya menuliskan _"F1 sampai F6 sudah dicoba di browser desktop dan mobile"_, padahal fitur di `PRD.md` mencakup **F1 sampai F12** ditambah syarat non-fungsional (360px, keyboard focus trap, reduced motion, WebP lazy load).
    - **Resolusi di rencana:** Verifikasi menyeluruh di Tahap 9 mencakup **seluruh F1–F12 dan semua kebutuhan non-fungsional**.
 
 ---
@@ -171,19 +175,19 @@ Portfolio-/
 
 ### Ringkasan Tanggung Jawab Komponen Utama
 
-| Komponen / Hook | Tanggung Jawab | Fitur PRD |
-|---|---|---|
-| `useTheme` | Sinkronisasi tema dengan sistem, toggle light/dark, persistensi `localStorage`, atribut `data-theme` | F9 |
-| `useI18n` | Pengelolaan bahasa default `en`, toggle `id`/`en`, persistensi `localStorage`, atribut `<html lang>` | F12 |
-| `useLenis` | Smooth scroll berbasis Lenis; nonaktif saat modal terbuka atau `prefers-reduced-motion` aktif | Non-fungsional, Motion |
-| `useFocusTrap` | Mengunci fokus keyboard di dalam modal dan mengembalikan fokus ke tombol pemicu saat ditutup | F6, Non-fungsional |
-| `FaceAvatar` | SVG wajah dengan pupil mengikuti mouse (maks offset `2px`), dukungan sentuh + balik ke tengah, diam saat reduced motion | F8 |
-| `TopBar` | Bar atas 64px blur; muncul setelah Header lewat, hilang di atas; avatar scroll-to-top + aksi tema, resume, chat, bahasa | F7, F9, F10, F11, F12 |
-| `Header`, `Bio`, `ContactLinks`, `Footer` | Section konten utama halaman (Section 1, 2, 3, 7) dengan animasi masuk `RevealSection` | Section 1–3, 7, F12 |
-| `JourneyTimeline` | Timeline scroll-driven dua arah (`useScroll` + `useSpring` + `scaleY`), titik solid & item muncul sinkron | F1 |
-| `TechStackMarquee` | Marquee horizontal tanpa putus (CSS keyframes 25s linear), berhenti saat hover, diam saat reduced motion | F2 |
-| `FolderSection` & `FolderCard` | Dua folder dengan 2–3 pratinjau WebP menyembul dan naik `12px` (spring) saat hover | F3 |
-| `FolderModal`, `ProjectGrid`, `ProjectDetail` | Pop-up grid kartu, shared element detail (`layoutId`), tombol Kembali, tutup via X / latar / Esc 2-tahap | F4, F5, F6 |
+| Komponen / Hook                               | Tanggung Jawab                                                                                                          | Fitur PRD              |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `useTheme`                                    | Sinkronisasi tema dengan sistem, toggle light/dark, persistensi `localStorage`, atribut `data-theme`                    | F9                     |
+| `useI18n`                                     | Pengelolaan bahasa default `en`, toggle `id`/`en`, persistensi `localStorage`, atribut `<html lang>`                    | F12                    |
+| `useLenis`                                    | Smooth scroll berbasis Lenis; nonaktif saat modal terbuka atau `prefers-reduced-motion` aktif                           | Non-fungsional, Motion |
+| `useFocusTrap`                                | Mengunci fokus keyboard di dalam modal dan mengembalikan fokus ke tombol pemicu saat ditutup                            | F6, Non-fungsional     |
+| `FaceAvatar`                                  | SVG wajah dengan pupil mengikuti mouse (maks offset `2px`), dukungan sentuh + balik ke tengah, diam saat reduced motion | F8                     |
+| `TopBar`                                      | Bar atas 64px blur; muncul setelah Header lewat, hilang di atas; avatar scroll-to-top + aksi tema, resume, chat, bahasa | F7, F9, F10, F11, F12  |
+| `Header`, `Bio`, `ContactLinks`, `Footer`     | Section konten utama halaman (Section 1, 2, 3, 7) dengan animasi masuk `RevealSection`                                  | Section 1–3, 7, F12    |
+| `JourneyTimeline`                             | Timeline scroll-driven dua arah (`useScroll` + `useSpring` + `scaleY`), titik solid & item muncul sinkron               | F1                     |
+| `TechStackMarquee`                            | Marquee horizontal tanpa putus (CSS keyframes 25s linear), berhenti saat hover, diam saat reduced motion                | F2                     |
+| `FolderSection` & `FolderCard`                | Dua folder dengan 2–3 pratinjau WebP menyembul dan naik `12px` (spring) saat hover                                      | F3                     |
+| `FolderModal`, `ProjectGrid`, `ProjectDetail` | Pop-up grid kartu, shared element detail (`layoutId`), tombol Kembali, tutup via X / latar / Esc 2-tahap                | F4, F5, F6             |
 
 ---
 
@@ -198,6 +202,7 @@ Portfolio-/
 **Fitur PRD dicakup:** Fondasi Stack (React + Vite JS, CSS variabel, Motion, Lenis), Design System (`design.md`), aset placeholder WebP & PDF untuk F10/Non-fungsional.
 
 **Files:**
+
 - Create: `package.json`, `vite.config.js`, `index.html`
 - Create: `src/main.jsx`, `src/App.jsx`
 - Create: `src/styles/tokens.css`, `src/styles/base.css`
@@ -205,6 +210,7 @@ Portfolio-/
 - Create: `public/resume-en.pdf`, `public/resume-id.pdf` (placeholder PDF valid)
 
 **Interfaces:**
+
 - Produces:
   - CSS custom properties di `:root` dan `[data-theme="dark"]` (`--bg`, `--text`, `--muted`, `--surface`, `--folder`, `--folder-back`, `--border`, `--overlay`, `--font-serif`, `--font-sans`, `--radius-card`, `--radius-folder`, `--radius-pill`, `--container-max`, `--section-gap`)
   - `<MotionConfig reducedMotion="user">` membungkus `<App />` di `src/main.jsx`
@@ -224,11 +230,13 @@ Portfolio-/
 **Fitur PRD dicakup:** **F9** (Tema terang/gelap ikut sistem + simpan `localStorage`), **F12** (Bahasa ID/EN, default EN, simpan `localStorage`, atribut `lang` berubah), struktur `src/data/` dan `src/i18n/`, serta deteksi `prefers-reduced-motion`.
 
 **Files:**
+
 - Create: `src/hooks/useTheme.js`, `src/hooks/useI18n.js`, `src/hooks/useReducedMotion.js`
 - Create: `src/data/profile.js`, `src/data/journey.js`, `src/data/projects.js`, `src/data/certificates.js`
 - Create: `src/i18n/en.json`, `src/i18n/id.json`
 
 **Interfaces:**
+
 - Produces:
   - `useTheme() -> { theme: 'light' | 'dark', toggleTheme: () => void }`
   - `useI18n() -> { lang: 'en' | 'id', toggleLang: () => void, t: (key: string) => string }`
@@ -256,6 +264,7 @@ Portfolio-/
 **Fitur PRD dicakup:** Urutan section 1, 2, 3, 7; **F12** (teks ikut berganti bahasa); animasi masuk section (`opacity 0→1, y 16→0, 0.4s`, sekali saja); responsif mulai `360px`.
 
 **Files:**
+
 - Create: `src/components/Icons.jsx`, `src/components/RevealSection.jsx`
 - Create: `src/components/Header/Header.jsx`, `src/components/Header/Header.css`
 - Create: `src/components/Bio/Bio.jsx`, `src/components/Bio/Bio.css`
@@ -264,6 +273,7 @@ Portfolio-/
 - Modify: `src/App.jsx`
 
 **Interfaces:**
+
 - Consumes: `useI18n`, `src/data/profile.js`
 - Produces:
   - `<Header ref={headerRef} avatarSlot={...} />` (meneruskan `ref` untuk deteksi scroll TopBar pada Tahap 4)
@@ -285,11 +295,13 @@ Portfolio-/
 **Fitur PRD dicakup:** **F8** (mata mengikuti mouse/sentuhan dibatasi `2px` dengan `useMotionValue` + `useSpring`, diam saat reduced motion), **F7** (Bar atas tinggi `64px`, blur, konten `640px`, fade+slide turun setelah Header terlewati, hilang di atas, klik avatar kembali ke atas), tombol **F9** (tema bulan/matahari), **F10** (resume PDF ID/EN tab baru), **F11** (chat `mailto:` subjek terisi), **F12** (toggle ID/EN).
 
 **Files:**
+
 - Create: `src/components/FaceAvatar/FaceAvatar.jsx`, `src/components/FaceAvatar/FaceAvatar.css`
 - Create: `src/components/TopBar/TopBar.jsx`, `src/components/TopBar/TopBar.css`
 - Modify: `src/components/Header/Header.jsx`, `src/App.jsx`
 
 **Interfaces:**
+
 - Consumes: `useTheme`, `useI18n`, `useReducedMotion`, `Icons`, `src/data/profile.js`
 - Produces:
   - `<FaceAvatar size={32 | 48} reducedMotion={boolean} />`
@@ -316,11 +328,13 @@ Portfolio-/
 **Fitur PRD dicakup:** **F1** (Garis timeline 1px `--border` terisi `--text` mengikuti scroll dua arah; titik `8px` menjadi solid dan item muncul saat garis mencapainya; 3 item: Teknik Informatika UNRI, Bangkit Academy, Magang Diskominfo Rokan Hulu), integrasi **Lenis** (`useLenis`).
 
 **Files:**
+
 - Create: `src/hooks/useLenis.js`
 - Create: `src/components/JourneyTimeline/JourneyTimeline.jsx`, `src/components/JourneyTimeline/JourneyTimeline.css`
 - Modify: `src/App.jsx`
 
 **Interfaces:**
+
 - Consumes: `useI18n`, `useReducedMotion`, `src/data/journey.js`
 - Produces:
   - `useLenis({ disabled: boolean }) -> { scrollToTop: () => void }` (diintegrasikan ke tombol avatar TopBar agar scroll-to-top mulus dengan Lenis)
@@ -343,11 +357,13 @@ Portfolio-/
 **Fitur PRD dicakup:** **F2** (Tech stack berjalan ke samping tanpa putus, berhenti saat di-hover; CSS keyframes linear 25s, daftar digandakan, dibatasi garis atas-bawah, fade di kedua sisi; diam saat reduced motion; 7 item: Laravel, PHP, MySQL, Kotlin, React, Node.js, Github).
 
 **Files:**
+
 - Create: `src/styles/animations.css`
 - Create: `src/components/TechStackMarquee/TechStackMarquee.jsx`, `src/components/TechStackMarquee/TechStackMarquee.css`
 - Modify: `src/App.jsx`
 
 **Interfaces:**
+
 - Consumes: `useI18n`, `src/data/profile.js` (`techStack`)
 - Produces: `<TechStackMarquee items={string[]} />`
 
@@ -367,10 +383,12 @@ Portfolio-/
 **Fitur PRD dicakup:** **F3** (Dua folder: Proyek (4) & Sertifikat & Pendidikan (2); lapisan belakang `--folder-back`, 2–3 pratinjau WebP lazy-load menyembul naik `12px` dengan spring saat hover, lapisan depan `--folder`, radius `16px`, judul, tombol panah, teks `"Klik untuk melihat"` ikut bahasa; 1 kolom di mobile `360px`).
 
 **Files:**
+
 - Create: `src/components/FolderSection/FolderSection.jsx`, `src/components/FolderSection/FolderCard.jsx`, `src/components/FolderSection/FolderSection.css`
 - Modify: `src/App.jsx`
 
 **Interfaces:**
+
 - Consumes: `useI18n`, `Icons`, `src/data/projects.js`, `src/data/certificates.js`
 - Produces:
   - `<FolderSection onOpenFolder={(folderId, triggerEl) => void} />` (`folderId: 'projects' | 'certificates'`, `triggerEl` disimpan untuk mengembalikan fokus saat modal tutup)
@@ -391,11 +409,13 @@ Portfolio-/
 **Fitur PRD dicakup:** **F4** (Klik folder membuka pop-up maks `800px`, tinggi maks `85vh`, scrollable, `AnimatePresence` fade + scale `0.96→1`, grid kartu 2 kolom desktop / 1 kolom mobile), **F6** (Tutup dengan tombol X, klik latar, atau `Esc`), **Non-fungsional** (Lenis nonaktif saat modal terbuka, focus trap di dalam modal, fokus kembali ke folder asal saat ditutup).
 
 **Files:**
+
 - Create: `src/hooks/useFocusTrap.js`
 - Create: `src/components/FolderModal/FolderModal.jsx`, `src/components/FolderModal/ProjectGrid.jsx`, `src/components/FolderModal/FolderModal.css`
 - Modify: `src/App.jsx`
 
 **Interfaces:**
+
 - Consumes: `useI18n`, `useFocusTrap`, `useLenis` (`disabled` saat modal aktif), `Icons`, `src/data/projects.js`, `src/data/certificates.js`
 - Produces:
   - `useFocusTrap(containerRef, isOpen, onReturnFocus)`
@@ -421,10 +441,12 @@ Portfolio-/
 **Fitur PRD dicakup:** **F5** (Klik satu proyek: kartu membesar dengan shared element `layoutId` `project-{id}` dan `project-image-{id}`, spring stiffness `300`, damping `30`, menampilkan gambar, judul, deskripsi, peran, teknologi, dan link demo/GitHub; tombol Kembali mengecilkan kartu ke posisi asal di grid), **F6** (`Esc` di tampilan detail kembali ke grid dulu, `Esc` kedua menutup modal), serta verifikasi akhir F1–F12 + seluruh non-fungsional.
 
 **Files:**
+
 - Create: `src/components/FolderModal/ProjectDetail.jsx`
 - Modify: `src/components/FolderModal/FolderModal.jsx`, `src/components/FolderModal/ProjectGrid.jsx`, `src/components/FolderModal/FolderModal.css`
 
 **Interfaces:**
+
 - Consumes: `useI18n`, `Icons`, `motion/react` (`LayoutGroup`, `motion`)
 - Produces:
   - `<ProjectDetail item={object} onBack={() => void} />`
@@ -450,11 +472,12 @@ Portfolio-/
 ## 5. Risiko Teknis dan Mitigasi
 
 ### 1. Risiko Shared Element (`layoutId`) di Dalam Modal (F5)
+
 - **Masalah potensial:**
-  1. *Scale distortion*: gambar menjadi gepeng/melar dan `border-radius` ikut terdistorsi saat morphing dari kartu grid ke tampilan detail.
-  2. *Duplikasi `layoutId`*: jika `ProjectGrid` dan `ProjectDetail` sempat ter-mount bersamaan (misalnya karena transisi keluar `AnimatePresence`), animasi shared element akan melompat atau rusak.
-  3. *Offset scroll modal*: saat pengguna menggulir grid di dalam modal sebelum mengklik kartu, proyeksi koordinat `layoutId` bisa meleset jika kontainer scrollable tidak diberi tahu ke Motion.
-  4. *Fokus keyboard hilang* setelah keluar dari tampilan detail kembali ke grid.
+  1. _Scale distortion_: gambar menjadi gepeng/melar dan `border-radius` ikut terdistorsi saat morphing dari kartu grid ke tampilan detail.
+  2. _Duplikasi `layoutId`_: jika `ProjectGrid` dan `ProjectDetail` sempat ter-mount bersamaan (misalnya karena transisi keluar `AnimatePresence`), animasi shared element akan melompat atau rusak.
+  3. _Offset scroll modal_: saat pengguna menggulir grid di dalam modal sebelum mengklik kartu, proyeksi koordinat `layoutId` bisa meleset jika kontainer scrollable tidak diberi tahu ke Motion.
+  4. _Fokus keyboard hilang_ setelah keluar dari tampilan detail kembali ke grid.
 - **Mitigasi:**
   - Bungkus konten modal dalam `<LayoutGroup>` dan tambahkan prop `layoutScroll` pada kontainer modal yang memiliki `overflow-y: auto`.
   - Render `ProjectGrid` dan `ProjectDetail` secara **saling eksklusif** (tanpa overlap mount pada `layoutId` yang sama).
@@ -462,26 +485,45 @@ Portfolio-/
   - Simpan `lastSelectedId` agar saat kembali dari detail ke grid, fokus keyboard diarahkan kembali ke kartu proyek tersebut.
 
 ### 2. Risiko Animasi Scroll Timeline (F1) & Konflik dengan Lenis
+
 - **Masalah potensial:**
-  1. *Jitter / desinkronisasi* antara Lenis dan `useScroll` jika scroll tidak menggunakan native window scroll atau ada loop `requestAnimationFrame` ganda yang tidak dibersihkan.
-  2. *Reflow setiap frame* jika panjang garis timeline dianimasikan menggunakan `height` alih-alih `transform: scaleY`.
-  3. *Arah scroll satu arah saja*: memakai `whileInView` dengan `once: true` akan melanggar kebutuhan F1 bahwa timeline harus merespons **dua arah** (turun & naik).
-  4. *Scroll halaman belakang bocor saat modal terbuka*: Lenis tetap menangkap event wheel/touch saat modal tampil, atau memblokir scroll internal di dalam modal.
-  5. *Pergeseran posisi offset* saat berganti bahasa (ID ↔ EN) yang mengubah tinggi paragraf Bio di atas timeline.
+  1. _Jitter / desinkronisasi_ antara Lenis dan `useScroll` jika scroll tidak menggunakan native window scroll atau ada loop `requestAnimationFrame` ganda yang tidak dibersihkan.
+  2. _Reflow setiap frame_ jika panjang garis timeline dianimasikan menggunakan `height` alih-alih `transform: scaleY`.
+  3. _Arah scroll satu arah saja_: memakai `whileInView` dengan `once: true` akan melanggar kebutuhan F1 bahwa timeline harus merespons **dua arah** (turun & naik).
+  4. _Scroll halaman belakang bocor saat modal terbuka_: Lenis tetap menangkap event wheel/touch saat modal tampil, atau memblokir scroll internal di dalam modal.
+  5. _Pergeseran posisi offset_ saat berganti bahasa (ID ↔ EN) yang mengubah tinggi paragraf Bio di atas timeline.
 - **Mitigasi:**
   - Gunakan Lenis dalam mode default (tersinkronisasi dengan `window` scroll), matikan sepenuhnya saat `prefers-reduced-motion` aktif, panggil `lenis.stop()` saat modal terbuka (plus `data-lenis-prevent` pada kontainer modal), dan `lenis.start()` saat modal ditutup.
   - Animasi garis timeline hanya menyentuh properti GPU-composited `transform: scaleY(...)` dengan `transform-origin: top`.
   - Status solid titik dan kemunculan item diturunkan dari nilai `smoothProgress` (`useScroll` + `useSpring`) secara reaktif sehingga otomatis bekerja dua arah.
 
 ### 3. Risiko Performa & UX Mobile (`360px` & Layar Sentuh)
+
 - **Masalah potensial:**
-  1. *Re-render berat pada Avatar Wajah (F8)*: memanggil `useState` di setiap `mousemove`/`touchmove` akan memicu 60–120 render React/detik dan membuat scroll mobile patah.
-  2. *Biaya GPU `backdrop-filter: blur()`*: blur pada overlay layar penuh sering menurunkan FPS di perangkat mobile kelas bawah.
-  3. *Sticky `:hover` di layar sentuh*: mengetuk folder (F3) atau marquee (F2) di mobile bisa membuat state `:hover` menempel terus sehingga marquee berhenti permanen atau gambar folder tidak turun lagi.
-  4. *Overflow horizontal pada `360px`*: track marquee (F2), pratinjau folder (F3), atau 4 tombol Bar Atas (F7) berpotensi membuat halaman melebar melampaui `360px`.
-  5. *FOUC & CLS*: layar berkedip tema terang sebelum masuk tema gelap saat reload, atau layout melompat saat gambar WebP selesai dimuat.
+  1. _Re-render berat pada Avatar Wajah (F8)_: memanggil `useState` di setiap `mousemove`/`touchmove` akan memicu 60–120 render React/detik dan membuat scroll mobile patah.
+  2. _Biaya GPU `backdrop-filter: blur()`_: blur pada overlay layar penuh sering menurunkan FPS di perangkat mobile kelas bawah.
+  3. _Sticky `:hover` di layar sentuh_: mengetuk folder (F3) atau marquee (F2) di mobile bisa membuat state `:hover` menempel terus sehingga marquee berhenti permanen atau gambar folder tidak turun lagi.
+  4. _Overflow horizontal pada `360px`_: track marquee (F2), pratinjau folder (F3), atau 4 tombol Bar Atas (F7) berpotensi membuat halaman melebar melampaui `360px`.
+  5. _FOUC & CLS_: layar berkedip tema terang sebelum masuk tema gelap saat reload, atau layout melompat saat gambar WebP selesai dimuat.
 - **Mitigasi:**
   - Gerakkan pupil `FaceAvatar` murni lewat `useMotionValue` + `useSpring` (0 re-render React), pasang listener pointer dengan `{ passive: true }`, dan bersihkan listener saat unmount atau reduced motion.
   - Terapkan `backdrop-filter: blur(10px)` hanya pada Bar Atas (`64px`), sedangkan backdrop modal cukup menggunakan warna `--overlay` tanpa blur layar penuh.
   - Bungkus efek hover marquee dan folder dalam `@media (hover: hover) and (pointer: fine)` agar tidak pernah macet di perangkat sentuh.
   - Terapkan `overflow-x: clip` pada wrapper halaman/marquee, ukuran eksplisit (`width`/`height` atau `aspect-ratio`) pada seluruh gambar WebP ber-`loading="lazy"`, serta inline script anti-FOUC di `<head>` `index.html`.
+
+  ### Tahap 4: Deploy ke Vercel & Tes Live
+
+**Files:**
+
+- Create: `vercel.json`
+
+- [ ] **Step 1: Tambah SPA rewrite di `vercel.json` & verifikasi build bersih**
+  - Buat `vercel.json` dengan rewrite `/(.*)` -> `/index.html` agar buka/refresh langsung di `/about` tidak mengembalikan 404.
+  - Jalankan `npm run build` -> pastikan 0 error dan folder `dist/` terbentuk bersih.
+- [ ] **Step 2: Push ke GitHub & Deploy ke Vercel**
+  - Inisialisasi git (`git init`) jika belum ada, pastikan `.gitignore` mengabaikan `node_modules/` dan `dist/`.
+  - Hubungkan repo ke Vercel (Framework Preset: Vite, Build Command: `npm run build`, Output Directory: `dist`).
+- [ ] **Step 3: Smoke test di URL produksi (desktop & HP fisik)**
+  - Tes Game #1 (orb) dan Game #2 (Match my tech stack) di layar sentuh HP asli (orb bisa diambil, kartu bisa dibalik, halaman tetap bisa di-scroll di luar arena).
+  - Tes buka langsung & refresh halaman `/about` di URL live.
+  - Tes buka semua link eksternal (GitHub, LinkedIn, Instagram, email, CV) dan preview Open Graph.

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { useTheme } from './hooks/useTheme.js';
 import { useI18n } from './hooks/useI18n.js';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
@@ -34,24 +35,22 @@ export default function App() {
   const isModalOpen = Boolean(activeFolder);
   const { scrollToTop } = useLenis({ disabled: reducedMotion || isModalOpen });
 
-  // Calculate intro word timing once (~1s total including 0.36s per-word duration)
-  // Menghitung jeda antar kata agar total animasi blur reveal intro selesai dalam ~1 detik
+  // Menghitung jeda antar kata agar total animasi blur reveal bio selesai dalam ~1 detik
   const introStepDelay = useMemo(() => {
-    const nameWords = profile.name.split(' ').filter(Boolean).length;
     const bio1Words = t('bio.line1').split(' ').filter(Boolean).length;
     const bio2Words = t('bio.line2Before').trim().split(' ').filter(Boolean).length;
-    const totalWords = nameWords + bio1Words + bio2Words + 1;
-    return Math.max(0.014, 0.64 / Math.max(totalWords, 1));
+    const totalWords = bio1Words + bio2Words + 1;
+    return Math.max(0.01, 0.64 / Math.max(totalWords, 1));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Menandai animasi intro selesai sekali saja supaya tidak terulang saat ganti bahasa
+  // Menandai animasi blur reveal bio selesai sekali saja supaya tidak terulang saat ganti bahasa
   useEffect(() => {
     if (reducedMotion) {
       setIntroDone(true);
       return undefined;
     }
-    const timer = window.setTimeout(() => setIntroDone(true), 1150);
+    const timer = window.setTimeout(() => setIntroDone(true), 1250);
     return () => window.clearTimeout(timer);
   }, [reducedMotion]);
 
@@ -61,20 +60,46 @@ export default function App() {
     return () => document.body.classList.remove('modal-open');
   }, [isModalOpen]);
 
-  // Memantau foto profil di Header untuk menampilkan/menyembunyikan avatar mata di TopBar (F7)
+  // Memantau foto profil di Header untuk menampilkan/menyembunyikan avatar mata di TopBar
+  // Memakai cek deterministik scrollY + getBoundingClientRect selain IntersectionObserver agar akurat saat load awal dan reload
   useEffect(() => {
     const el = avatarRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!el) return undefined;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowTopBarAvatar(!entry.isIntersecting);
-      },
-      { threshold: 0, rootMargin: '-64px 0px 0px 0px' }
-    );
+    const evaluateAvatarVisibility = () => {
+      if (window.scrollY <= 4) {
+        setShowTopBarAvatar(false);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.height === 0) return;
+      const shouldShow = rect.bottom <= 0;
+      setShowTopBarAvatar((prev) => (prev === shouldShow ? prev : shouldShow));
+    };
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    const rafId = window.requestAnimationFrame(evaluateAvatarVisibility);
+    window.addEventListener('scroll', evaluateAvatarVisibility, { passive: true });
+    window.addEventListener('resize', evaluateAvatarVisibility, { passive: true });
+    window.addEventListener('load', evaluateAvatarVisibility);
+    document.addEventListener('visibilitychange', evaluateAvatarVisibility);
+
+    let observer;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(evaluateAvatarVisibility, {
+        threshold: [0, 1],
+        rootMargin: '0px',
+      });
+      observer.observe(el);
+    }
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', evaluateAvatarVisibility);
+      window.removeEventListener('resize', evaluateAvatarVisibility);
+      window.removeEventListener('load', evaluateAvatarVisibility);
+      document.removeEventListener('visibilitychange', evaluateAvatarVisibility);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   // Handler tombol tema yang meneruskan posisi klik dan status reduced motion ke Circular Reveal (F9)
@@ -108,7 +133,6 @@ export default function App() {
 
   const activeItems = activeFolder === 'certificates' ? certificates : projects;
   const shouldAnimateIntro = !introDone && !reducedMotion;
-  const nameWordCount = profile.name.split(' ').filter(Boolean).length;
 
   return (
     <div className="page-shell">
@@ -123,20 +147,25 @@ export default function App() {
         t={t}
       />
       <main className="container main-content">
-        <Header
-          ref={avatarRef}
-          t={t}
-          shouldAnimateIntro={shouldAnimateIntro}
-          reducedMotion={reducedMotion}
-          stepDelay={introStepDelay}
-        />
-        <Bio
-          t={t}
-          shouldAnimateIntro={shouldAnimateIntro}
-          reducedMotion={reducedMotion}
-          stepDelay={introStepDelay}
-          startIndex={nameWordCount}
-        />
+        <motion.div
+          className="intro-group"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Header
+            ref={avatarRef}
+            t={t}
+            reducedMotion={reducedMotion}
+          />
+          <Bio
+            t={t}
+            shouldAnimateIntro={shouldAnimateIntro}
+            reducedMotion={reducedMotion}
+            stepDelay={introStepDelay}
+            startIndex={0}
+          />
+        </motion.div>
         <ContactLinks t={t} />
         <JourneyTimeline items={journeyItems} reducedMotion={reducedMotion} t={t} />
         <TechStackMarquee items={profile.techStack} t={t} />
@@ -147,8 +176,12 @@ export default function App() {
           onOpenFolder={handleOpenFolder}
           t={t}
         />
-        <Footer t={t} />
       </main>
+      <Footer
+        onScrollTop={scrollToTop}
+        reducedMotion={reducedMotion}
+        t={t}
+      />
       <FolderModal
         activeFolder={activeFolder}
         items={activeItems}

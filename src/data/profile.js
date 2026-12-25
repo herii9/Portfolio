@@ -2,7 +2,7 @@ export const profile = {
   name: 'Heri Susilo',
   initials: 'HS',
   email: {
-    address: 'placeholder@example.com',
+    address: 'heri.susilo0607@gmail.com',
     subjectKey: 'email.subject',
   },
   contacts: [
@@ -17,7 +17,7 @@ export const profile = {
     {
       id: 'instagram',
       labelKey: 'contact.instagram',
-      href: '#instagram-placeholder',
+      href: 'https://instagram.com/heri_6819',
       count: 326,
       icon: 'instagram',
       external: true,
@@ -25,7 +25,7 @@ export const profile = {
     {
       id: 'linkedin',
       labelKey: 'contact.linkedin',
-      href: '#linkedin-placeholder',
+      href: 'https://linkedin.com/in/heri-susilo',
       count: 49,
       icon: 'linkedin',
       external: true,

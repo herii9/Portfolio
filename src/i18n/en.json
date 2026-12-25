@@ -1,7 +1,7 @@
 {
   "header": {
     "role": "Fullstack & Mobile Developer · Pekanbaru, Indonesia",
-    "avatarAlt": "Heri Susilo profile photo placeholder"
+    "avatarAlt": "Heri Susilo profile photo"
   },
   "topbar": {
     "backToTop": "Back to top",
@@ -15,7 +15,7 @@
     "subject": "Hello Heri — Portfolio Inquiry"
   },
   "bio": {
-    "line1": "I'm Heri, a Fullstack and Mobile Developer from Pekanbaru, Indonesia. I enjoy building apps that solve real-world needs.",
+    "line1": "Hi, I'm Heri, a Fullstack and Mobile Developer from Pekanbaru, Indonesia. I like turning everyday problems into apps people can actually use, whether that's on the web or on Android. I'm always up for learning something new and figuring things out along the way.",
     "line2Before": "I'm open to jobs, internships, or collaboration. ",
     "sayHi": "Say hi."
   },
@@ -30,20 +30,20 @@
     "unri": {
       "title": "Informatics Engineering, UNRI",
       "org": "Universitas Riau",
-      "period": "[Year placeholder]",
-      "desc": "[Description placeholder]"
+      "period": "Aug 2022 – Jun 2026",
+      "desc": "Bachelor's Degree in Informatics Engineering, Faculty of Engineering (GPA 3.58 / 4.00)."
     },
     "bangkit": {
       "title": "Bangkit Academy",
-      "org": "Bangkit Academy",
-      "period": "[Year placeholder]",
-      "desc": "[Description placeholder]"
+      "org": "Bangkit Academy 2024 · Mobile Development",
+      "period": "Sep 2024 – Dec 2024",
+      "desc": "Studied Kotlin, UI/UX design, and API integration, and built a mobile app as part of a team capstone project."
     },
     "diskominfo": {
-      "title": "Internship — Diskominfo Rokan Hulu",
-      "org": "Diskominfo Rokan Hulu",
-      "period": "[Year placeholder]",
-      "desc": "[Description placeholder]"
+      "title": "Web Developer Intern",
+      "org": "Diskominfo Kabupaten Rokan Hulu",
+      "period": "Jan 2025 – Feb 2025",
+      "desc": "Built a web-based inventory management system with Laravel and MySQL, including automated PDF report export."
     }
   },
   "techStack": {
@@ -57,8 +57,8 @@
       "countLabel": "4 items"
     },
     "certificates": {
-      "title": "Certificates & Education",
-      "countLabel": "2 items"
+      "title": "Certificates",
+      "countLabel": "3 items"
     }
   },
   "modal": {
@@ -69,48 +69,57 @@
     "demoLink": "Live Demo",
     "githubLink": "GitHub",
     "institutionLabel": "Institution",
-    "yearLabel": "Year",
-    "credentialLink": "View Link"
+    "yearLabel": "Issued",
+    "credentialLink": "View Link",
+    "moreProjects": "Too curious? Get more projects on GitHub ↗",
+    "moreCertificates": "Still not convinced? See all my certificates on LinkedIn ↗"
   },
   "projects": {
     "items": {
       "spkIspo": {
         "title": "Sistem SPK ISPO",
-        "desc": "Web-based SAW decision support system to assess smallholder oil palm farmers' readiness to meet ISPO standards.",
-        "role": "[Role placeholder]"
+        "desc": "Web-based SAW decision support system to assess smallholder oil palm farmers' readiness for ISPO certification across 33 criteria, evaluated against ISO/IEC 25010 with 28 respondents.",
+        "role": "Fullstack Web Developer"
       },
       "selfOrderCafe": {
         "title": "Self Order Cafe",
-        "desc": "Web-based cafe ordering application with table service via QR code scanning at the table.",
-        "role": "[Role placeholder]"
+        "desc": "Web-based table service cafe ordering app where customers scan table QR codes to order, paired with a live admin dashboard for orders, menus, and QR management.",
+        "role": "Fullstack Web Developer"
       },
       "freshfish": {
         "title": "FreshFish",
-        "desc": "Android application to detect fish freshness from camera or gallery photos through a Machine Learning prediction API.",
-        "role": "[Role placeholder]"
+        "desc": "Android app for Bangkit capstone that detects fish freshness from camera or gallery photos via a Machine Learning prediction API, complete with history and educational articles.",
+        "role": "Mobile Developer (Android)"
       },
       "eyewise": {
         "title": "EyeWise",
-        "desc": "Android application designed to detect signs of fatigue from user eye scans.",
-        "role": "[Role placeholder]"
+        "desc": "Android app that scans users' eyes with CameraX, ML Kit Face Detection, and TensorFlow Lite to detect signs of fatigue, featuring screen time tracking and break alarms.",
+        "role": "Mobile Developer (Android)"
       }
     }
   },
   "certificates": {
     "items": {
       "bangkit": {
-        "title": "Bangkit Academy (Mobile Developer)",
-        "institution": "Bangkit Academy",
-        "year": "[Year placeholder]"
+        "title": "Bangkit Academy 2024 — Mobile Development",
+        "institution": "Bangkit Academy (Google, GoTo, Traveloka)",
+        "year": "January 10, 2025"
       },
-      "unri": {
-        "title": "Teknik Informatika, Universitas Riau",
-        "institution": "Universitas Riau",
-        "year": "[Year placeholder]"
+      "oracle": {
+        "title": "Database Programming with SQL",
+        "institution": "Oracle Academy",
+        "year": "June 5, 2024"
+      },
+      "bnsp": {
+        "title": "Junior Web Developer (Pengembang Web Pratama)",
+        "institution": "BNSP · LSP Media Informatika",
+        "year": "May 19, 2026"
       }
     }
   },
   "footer": {
-    "builtWith": "Built with: React, Motion, Lenis"
+    "builtWithPrefix": "Built with ",
+    "builtWithAnd": ", and ",
+    "backToTop": "Back to top"
   }
 }

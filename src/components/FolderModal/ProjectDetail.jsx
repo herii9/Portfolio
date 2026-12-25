@@ -43,7 +43,7 @@ export function ProjectDetail({ folderId, item, onBack, t }) {
         transition={SHARED_SPRING}
       >
         <img
-          className="detail-image"
+          className={`detail-image${isCert ? ' detail-image--contain' : ''}`}
           src={item.image}
           alt={title}
           width="800"

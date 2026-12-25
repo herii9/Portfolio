@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
-import { BlurRevealText } from '../BlurRevealText.jsx';
+import { ScrambleText } from '../ScrambleText.jsx';
 import { profile } from '../../data/profile.js';
 import './Header.css';
 
-// Section 1 (Header): foto profil placeholder "HS", nama dengan blur reveal, dan subjudul profesi
+// Section 1 (Header): foto profil avatar.webp, nama dengan text scramble (~1s), dan subjudul profesi
 export const Header = forwardRef(function Header(
-  { t, shouldAnimateIntro, reducedMotion, stepDelay },
+  { t, reducedMotion },
   avatarRef
 ) {
   return (
@@ -14,18 +14,21 @@ export const Header = forwardRef(function Header(
         ref={avatarRef}
         className="header-avatar"
         data-testid="header-avatar"
-        role="img"
-        aria-label={t('header.avatarAlt')}
       >
-        {profile.initials}
+        <img
+          className="header-avatar-img"
+          src="/images/avatar.webp"
+          alt={t('header.avatarAlt')}
+          width="50"
+          height="50"
+          decoding="async"
+        />
       </div>
       <div className="header-meta">
-        <h1 className="header-name">
-          <BlurRevealText
+        <h1 className="header-name" aria-label={profile.name}>
+          <ScrambleText
             text={profile.name}
-            startIndex={0}
-            stepDelay={stepDelay}
-            shouldAnimate={shouldAnimateIntro}
+            duration={1000}
             reducedMotion={reducedMotion}
           />
         </h1>

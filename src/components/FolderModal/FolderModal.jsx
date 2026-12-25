@@ -74,10 +74,17 @@ export function FolderModal({
     ? items.find((item) => item.id === selectedItemId) ?? null
     : null;
 
-  const title =
-    activeFolder === 'certificates'
-      ? t('folders.certificates.title')
-      : t('folders.projects.title');
+  const isCertificates = activeFolder === 'certificates';
+  const title = isCertificates
+    ? t('folders.certificates.title')
+    : t('folders.projects.title');
+
+  const ctaText = isCertificates
+    ? t('modal.moreCertificates')
+    : t('modal.moreProjects');
+  const ctaHref = isCertificates
+    ? 'https://www.linkedin.com/in/heri-susilo/details/certifications/'
+    : 'https://github.com/herii9';
 
   const safeOrigin = origin ?? DEFAULT_ORIGIN;
 
@@ -153,6 +160,17 @@ export function FolderModal({
                 />
               )}
             </LayoutGroup>
+
+            <div className="modal-footer-cta">
+              <a
+                className="modal-footer-link"
+                href={ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {ctaText}
+              </a>
+            </div>
           </motion.div>
         </motion.div>
       )}
