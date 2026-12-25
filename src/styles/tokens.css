@@ -1,0 +1,72 @@
+:root {
+  /* Colors — Light */
+  --bg: #FFFFFF;
+  --text: #0A0A0A;
+  --muted: #707070;
+  --surface: #F5F5F5;
+  --folder: #F0F0F0;
+  --folder-back: #E0E0E0;
+  --border: #E5E5E5;
+  --overlay: rgba(0, 0, 0, 0.45);
+  --topbar-bg: rgba(255, 255, 255, 0.85);
+  --bio-text: #3D3D3D;
+  --link-contrast: #000000;
+  --link-hover-bg: #0A0A0A;
+  --link-hover-text: #FFFFFF;
+  --avatar-face: #2F2F2F;
+  --avatar-border: #1F1F1F;
+  --avatar-eye-bg: #FFFFFF;
+  --avatar-eye-stroke: #171717;
+  --avatar-pupil: #0A0A0A;
+  --avatar-mouth: #F5F5F5;
+
+  /* Typography */
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --text-name: 20px;
+  --text-section: 24px;
+  --text-item: 18px;
+  --text-body: 16px;
+  --text-small: 13px;
+  --leading-body: 1.5;
+
+  /* Layout */
+  --container-max: 640px;
+  --container-pad: 32px;
+  --section-gap: 80px;
+  --topbar-height: 64px;
+
+  /* Radii */
+  --radius-card: 12px;
+  --radius-folder: 16px;
+  --radius-pill: 999px;
+}
+
+[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --text: #F5F5F5;
+  --muted: #A3A3A3;
+  --surface: #171717;
+  --folder: #1C1C1C;
+  --folder-back: #2A2A2A;
+  --border: #262626;
+  --overlay: rgba(0, 0, 0, 0.7);
+  --topbar-bg: rgba(10, 10, 10, 0.85);
+  --bio-text: #BFBFBF;
+  --link-contrast: #FFFFFF;
+  --link-hover-bg: #FFFFFF;
+  --link-hover-text: #0A0A0A;
+  --avatar-face: #E5E5E5;
+  --avatar-border: #F5F5F5;
+  --avatar-eye-bg: #FFFFFF;
+  --avatar-eye-stroke: #171717;
+  --avatar-pupil: #0A0A0A;
+  --avatar-mouth: #171717;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --container-pad: 20px;
+  }
+}
