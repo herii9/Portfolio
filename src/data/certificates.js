@@ -8,11 +8,19 @@ export const certificates = [
     link: '',
   },
   {
-    id: 'unri-ti',
-    titleKey: 'certificates.items.unri.title',
-    institutionKey: 'certificates.items.unri.institution',
-    yearKey: 'certificates.items.unri.year',
+    id: 'oracle-sql',
+    titleKey: 'certificates.items.oracle.title',
+    institutionKey: 'certificates.items.oracle.institution',
+    yearKey: 'certificates.items.oracle.year',
     image: '/images/cert-2.webp',
+    link: '',
+  },
+  {
+    id: 'bnsp-web',
+    titleKey: 'certificates.items.bnsp.title',
+    institutionKey: 'certificates.items.bnsp.institution',
+    yearKey: 'certificates.items.bnsp.year',
+    image: '/images/cert-3.webp',
     link: '',
   },
 ];

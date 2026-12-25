@@ -1,7 +1,7 @@
 {
   "header": {
     "role": "Fullstack & Mobile Developer · Pekanbaru, Indonesia",
-    "avatarAlt": "Placeholder foto profil Heri Susilo"
+    "avatarAlt": "Foto profil Heri Susilo"
   },
   "topbar": {
     "backToTop": "Kembali ke atas",
@@ -15,7 +15,7 @@
     "subject": "Halo Heri — Pesan dari Portfolio"
   },
   "bio": {
-    "line1": "Halo, saya Heri, Fullstack dan Mobile Developer dari Pekanbaru, Indonesia. Saya senang membangun aplikasi yang menjawab kebutuhan nyata.",
+    "line1": "Halo, saya Heri, Fullstack dan Mobile Developer dari Pekanbaru, Indonesia. Saya suka mengubah masalah sehari-hari menjadi aplikasi yang benar-benar bisa dipakai, baik di web maupun Android. Saya selalu semangat belajar hal baru dan mencari jalan keluarnya sambil berproses.",
     "line2Before": "Saya terbuka untuk kerja, magang, atau kolaborasi. ",
     "sayHi": "Sapa saya."
   },
@@ -30,35 +30,35 @@
     "unri": {
       "title": "Teknik Informatika UNRI",
       "org": "Universitas Riau",
-      "period": "[Tahun placeholder]",
-      "desc": "[Deskripsi placeholder]"
+      "period": "Agu 2022 – Jun 2026",
+      "desc": "S1 Teknik Informatika, Fakultas Teknik (IPK 3,58 / 4,00)."
     },
     "bangkit": {
       "title": "Bangkit Academy",
-      "org": "Bangkit Academy",
-      "period": "[Tahun placeholder]",
-      "desc": "[Deskripsi placeholder]"
+      "org": "Bangkit Academy 2024 · Mobile Development",
+      "period": "Sep 2024 – Des 2024",
+      "desc": "Mempelajari Kotlin, perancangan UI/UX, dan integrasi API, serta membangun aplikasi mobile sebagai proyek capstone tim."
     },
     "diskominfo": {
-      "title": "Magang Diskominfo Rokan Hulu",
-      "org": "Diskominfo Rokan Hulu",
-      "period": "[Tahun placeholder]",
-      "desc": "[Deskripsi placeholder]"
+      "title": "Web Developer Intern",
+      "org": "Diskominfo Kabupaten Rokan Hulu",
+      "period": "Jan 2025 – Feb 2025",
+      "desc": "Membangun sistem manajemen inventaris berbasis web menggunakan Laravel dan MySQL beserta ekspor laporan PDF otomatis."
     }
   },
   "techStack": {
     "title": "Tech Stack"
   },
   "folders": {
-    "title": "Karya & Pendidikan",
+    "title": "Karya & Sertifikat",
     "clickToView": "Klik untuk melihat",
     "projects": {
       "title": "Proyek",
       "countLabel": "4 item"
     },
     "certificates": {
-      "title": "Sertifikat & Pendidikan",
-      "countLabel": "2 item"
+      "title": "Sertifikat",
+      "countLabel": "3 item"
     }
   },
   "modal": {
@@ -69,48 +69,57 @@
     "demoLink": "Demo",
     "githubLink": "GitHub",
     "institutionLabel": "Institusi",
-    "yearLabel": "Tahun",
-    "credentialLink": "Lihat Tautan"
+    "yearLabel": "Tanggal Terbit",
+    "credentialLink": "Lihat Tautan",
+    "moreProjects": "Masih penasaran? Lihat proyek lainnya di GitHub ↗",
+    "moreCertificates": "Belum yakin? Lihat semua sertifikat saya di LinkedIn ↗"
   },
   "projects": {
     "items": {
       "spkIspo": {
         "title": "Sistem SPK ISPO",
-        "desc": "Sistem pendukung keputusan SAW berbasis web untuk menilai kesiapan petani kelapa sawit skala kecil dalam memenuhi standar ISPO.",
-        "role": "[Peran placeholder]"
+        "desc": "Sistem pendukung keputusan berbasis web dengan metode SAW untuk menilai kesiapan sertifikasi ISPO petani sawit swadaya berdasarkan 33 kriteria, diuji ISO/IEC 25010 dengan 28 responden.",
+        "role": "Fullstack Web Developer"
       },
       "selfOrderCafe": {
         "title": "Self Order Cafe",
-        "desc": "Aplikasi pemesanan kafe berbasis web dengan layanan meja melalui pemindaian kode QR di meja.",
-        "role": "[Peran placeholder]"
+        "desc": "Aplikasi pemesanan kafe layanan meja berbasis web melalui pemindaian kode QR di meja, dilengkapi dashboard admin live untuk pesanan, menu, dan QR meja.",
+        "role": "Fullstack Web Developer"
       },
       "freshfish": {
         "title": "FreshFish",
-        "desc": "Aplikasi Android untuk mendeteksi kesegaran ikan dari foto kamera atau galeri melalui API prediksi Machine Learning.",
-        "role": "[Peran placeholder]"
+        "desc": "Aplikasi Android proyek capstone Bangkit untuk mendeteksi kesegaran ikan dari foto kamera atau galeri melalui API prediksi Machine Learning, lengkap dengan riwayat dan artikel.",
+        "role": "Mobile Developer (Android)"
       },
       "eyewise": {
         "title": "EyeWise",
-        "desc": "Aplikasi Android yang dirancang untuk mendeteksi tanda-tanda kelelahan dari pemindaian mata pengguna.",
-        "role": "[Peran placeholder]"
+        "desc": "Aplikasi Android yang memindai mata pengguna dengan CameraX, ML Kit Face Detection, dan TensorFlow Lite untuk mendeteksi tanda kelelahan, dilengkapi pelacak waktu layar dan alarm istirahat.",
+        "role": "Mobile Developer (Android)"
       }
     }
   },
   "certificates": {
     "items": {
       "bangkit": {
-        "title": "Bangkit Academy (Mobile Developer)",
-        "institution": "Bangkit Academy",
-        "year": "[Tahun placeholder]"
+        "title": "Bangkit Academy 2024 — Mobile Development",
+        "institution": "Bangkit Academy (Google, GoTo, Traveloka)",
+        "year": "10 Januari 2025"
       },
-      "unri": {
-        "title": "Teknik Informatika, Universitas Riau",
-        "institution": "Universitas Riau",
-        "year": "[Tahun placeholder]"
+      "oracle": {
+        "title": "Database Programming with SQL",
+        "institution": "Oracle Academy",
+        "year": "5 Juni 2024"
+      },
+      "bnsp": {
+        "title": "Junior Web Developer (Pengembang Web Pratama)",
+        "institution": "BNSP · LSP Media Informatika",
+        "year": "19 Mei 2026"
       }
     }
   },
   "footer": {
-    "builtWith": "Built with: React, Motion, Lenis"
+    "builtWithPrefix": "Built with ",
+    "builtWithAnd": ", and ",
+    "backToTop": "Kembali ke atas"
   }
 }

@@ -106,7 +106,13 @@ svg {
   flex-direction: column;
   gap: var(--section-gap);
   padding-top: calc(var(--topbar-height) + 32px);
-  padding-bottom: 80px;
+  padding-bottom: 64px;
+}
+
+.intro-group {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
 }
 
 .section-title {
@@ -122,6 +128,6 @@ svg {
 @media (max-width: 639px) {
   .main-content {
     padding-top: calc(var(--topbar-height) + 24px);
-    padding-bottom: 64px;
+    padding-bottom: 48px;
   }
 }

@@ -3,7 +3,7 @@ import { profile } from '../../data/profile.js';
 import './Bio.css';
 
 // Section 2 (Bio): dua paragraf perkenalan dengan blur reveal per kata dan tautan mailto "Say hi." / "Sapa saya."
-export function Bio({ t, shouldAnimateIntro, reducedMotion, stepDelay, startIndex = 2 }) {
+export function Bio({ t, shouldAnimateIntro, reducedMotion, stepDelay, startIndex = 0 }) {
   const mailtoHref = `mailto:${profile.email.address}?subject=${encodeURIComponent(t(profile.email.subjectKey))}`;
   const line1 = t('bio.line1');
   const line2Before = t('bio.line2Before').trimEnd();

@@ -24,12 +24,12 @@
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --text-name: 20px;
+  --text-name: 22px;
   --text-section: 24px;
   --text-item: 18px;
   --text-body: 16px;
   --text-small: 13px;
-  --leading-body: 1.5;
+  --leading-body: 26px;
 
   /* Layout */
   --container-max: 640px;
@@ -67,6 +67,17 @@
 
 @media (max-width: 639px) {
   :root {
+    --text-name: 20px;
+    --text-section: 24px;
+    --text-item: 18px;
+    --text-body: 16px;
+    --text-small: 13px;
+    --leading-body: 1.5;
+    --container-max: 640px;
     --container-pad: 20px;
+    --section-gap: 80px;
+    --topbar-height: 64px;
+    --radius-card: 12px;
+    --radius-folder: 16px;
   }
 }

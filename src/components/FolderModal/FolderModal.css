@@ -88,16 +88,11 @@
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .modal-card:hover {
-    border-color: var(--muted);
-  }
+  transition: border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-card-image-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -109,6 +104,69 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-card-image--contain {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.modal-card-arrow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate(-4px, 4px) scale(0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-card:hover {
+    border-color: var(--muted);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  [data-theme="dark"] .modal-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .modal-card:hover .modal-card-image {
+    transform: scale(1.05);
+  }
+
+  .modal-card:hover .modal-card-arrow {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.modal-card:focus-visible .modal-card-arrow {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-card,
+  .modal-card-image,
+  .modal-card-arrow {
+    transition: none;
+  }
+
+  .modal-card:hover .modal-card-image {
+    transform: none;
+  }
 }
 
 .modal-card-body {
@@ -183,6 +241,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.detail-image--contain {
+  object-fit: contain;
+  padding: 12px;
 }
 
 .detail-content {
@@ -290,5 +353,46 @@
 @media (hover: hover) and (pointer: fine) {
   .detail-link:hover {
     opacity: 0.85;
+  }
+}
+
+.modal-footer-cta {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.modal-footer-link {
+  display: inline-block;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--link-contrast);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-footer-link:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-text);
+    text-decoration-color: transparent;
+  }
+}
+
+.modal-footer-link:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+  text-decoration-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-footer-link {
+    transition: none;
   }
 }
