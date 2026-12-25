@@ -1,0 +1,116 @@
+{
+  "header": {
+    "role": "Fullstack & Mobile Developer · Pekanbaru, Indonesia",
+    "avatarAlt": "Placeholder foto profil Heri Susilo"
+  },
+  "topbar": {
+    "backToTop": "Kembali ke atas",
+    "toggleThemeToDark": "Ganti ke tema gelap",
+    "toggleThemeToLight": "Ganti ke tema terang",
+    "openResume": "Buka resume (ID)",
+    "chatEmail": "Kirim email",
+    "toggleLang": "Ganti bahasa ke Inggris"
+  },
+  "email": {
+    "subject": "Halo Heri — Pesan dari Portfolio"
+  },
+  "bio": {
+    "line1": "Halo, saya Heri, Fullstack dan Mobile Developer dari Pekanbaru, Indonesia. Saya senang membangun aplikasi yang menjawab kebutuhan nyata.",
+    "line2Before": "Saya terbuka untuk kerja, magang, atau kolaborasi. ",
+    "sayHi": "Sapa saya."
+  },
+  "contact": {
+    "title": "Terhubung dengan Saya",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram"
+  },
+  "journey": {
+    "title": "Perjalanan",
+    "unri": {
+      "title": "Teknik Informatika UNRI",
+      "org": "Universitas Riau",
+      "period": "[Tahun placeholder]",
+      "desc": "[Deskripsi placeholder]"
+    },
+    "bangkit": {
+      "title": "Bangkit Academy",
+      "org": "Bangkit Academy",
+      "period": "[Tahun placeholder]",
+      "desc": "[Deskripsi placeholder]"
+    },
+    "diskominfo": {
+      "title": "Magang Diskominfo Rokan Hulu",
+      "org": "Diskominfo Rokan Hulu",
+      "period": "[Tahun placeholder]",
+      "desc": "[Deskripsi placeholder]"
+    }
+  },
+  "techStack": {
+    "title": "Tech Stack"
+  },
+  "folders": {
+    "title": "Karya & Pendidikan",
+    "clickToView": "Klik untuk melihat",
+    "projects": {
+      "title": "Proyek",
+      "countLabel": "4 item"
+    },
+    "certificates": {
+      "title": "Sertifikat & Pendidikan",
+      "countLabel": "2 item"
+    }
+  },
+  "modal": {
+    "close": "Tutup",
+    "back": "Kembali",
+    "roleLabel": "Peran",
+    "techLabel": "Teknologi",
+    "demoLink": "Demo",
+    "githubLink": "GitHub",
+    "institutionLabel": "Institusi",
+    "yearLabel": "Tahun",
+    "credentialLink": "Lihat Tautan"
+  },
+  "projects": {
+    "items": {
+      "spkIspo": {
+        "title": "Sistem SPK ISPO",
+        "desc": "Sistem pendukung keputusan SAW berbasis web untuk menilai kesiapan petani kelapa sawit skala kecil dalam memenuhi standar ISPO.",
+        "role": "[Peran placeholder]"
+      },
+      "selfOrderCafe": {
+        "title": "Self Order Cafe",
+        "desc": "Aplikasi pemesanan kafe berbasis web dengan layanan meja melalui pemindaian kode QR di meja.",
+        "role": "[Peran placeholder]"
+      },
+      "freshfish": {
+        "title": "FreshFish",
+        "desc": "Aplikasi Android untuk mendeteksi kesegaran ikan dari foto kamera atau galeri melalui API prediksi Machine Learning.",
+        "role": "[Peran placeholder]"
+      },
+      "eyewise": {
+        "title": "EyeWise",
+        "desc": "Aplikasi Android yang dirancang untuk mendeteksi tanda-tanda kelelahan dari pemindaian mata pengguna.",
+        "role": "[Peran placeholder]"
+      }
+    }
+  },
+  "certificates": {
+    "items": {
+      "bangkit": {
+        "title": "Bangkit Academy (Mobile Developer)",
+        "institution": "Bangkit Academy",
+        "year": "[Tahun placeholder]"
+      },
+      "unri": {
+        "title": "Teknik Informatika, Universitas Riau",
+        "institution": "Universitas Riau",
+        "year": "[Tahun placeholder]"
+      }
+    }
+  },
+  "footer": {
+    "builtWith": "Built with: React, Motion, Lenis"
+  }
+}

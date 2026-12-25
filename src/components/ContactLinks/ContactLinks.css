@@ -1,0 +1,35 @@
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  border: 1px solid var(--border);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-pill:hover {
+    border-color: var(--muted);
+    transform: translateY(-1px);
+  }
+}
+
+.contact-pill svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.contact-pill:hover svg {
+  color: var(--text);
+}

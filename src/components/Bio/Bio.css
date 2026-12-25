@@ -1,0 +1,45 @@
+.bio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio-paragraph {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--bio-text);
+}
+
+.bio-link {
+  color: var(--link-contrast);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: currentColor;
+  padding: 1px 4px;
+  margin: 0 -2px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bio-link:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-text);
+    text-decoration-color: transparent;
+  }
+}
+
+.bio-link:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+  text-decoration-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-link {
+    transition: none;
+  }
+}
