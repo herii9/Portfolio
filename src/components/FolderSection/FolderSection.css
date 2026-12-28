@@ -4,9 +4,19 @@
   gap: 20px;
 }
 
+.folder-grid--single {
+  grid-template-columns: minmax(0, 340px);
+  justify-content: center;
+}
+
 @media (max-width: 639px) {
   .folder-grid {
     grid-template-columns: 1fr;
+  }
+
+  .folder-grid--single {
+    grid-template-columns: minmax(0, 320px);
+    justify-content: center;
   }
 }
 
@@ -91,7 +101,7 @@
   position: relative;
   z-index: 4;
   margin-top: auto;
-  height: 100%;
+  height: 138px;
   padding: 20px;
   border-radius: var(--radius-folder);
   background-color: var(--folder);
@@ -100,7 +110,6 @@
   flex-direction: column;
   justify-content: space-between;
   transform: translateY(18px);
-  height: 138px;
 }
 
 .folder-front-top {
@@ -150,8 +159,151 @@
   margin-top: 12px;
 }
 
+/* Daftar repositori 1 kolom tepat di bawah folder Projects */
+.project-repos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 32px;
+}
+
+.project-repo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-inline: -14px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+@media (max-width: 639px) {
+  .project-repo-item {
+    padding: 10px;
+    margin-inline: -10px;
+  }
+}
+
+.project-repo-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-repo-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-repo-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.project-repo-name {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-repo-arrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-repo-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-repo-item:hover {
+    background-color: var(--surface);
+  }
+
+  .project-repo-item:hover .project-repo-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.project-repo-item:focus-visible {
+  background-color: var(--surface);
+}
+
+.project-repo-item:focus-visible .project-repo-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.project-repos-footer {
+  margin-top: 14px;
+}
+
+.project-repos-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--link-contrast);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.25px;
+  text-decoration-color: var(--muted);
+  padding: 2px 4px;
+  margin-left: -4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-repos-more-link:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-text);
+    text-decoration-color: transparent;
+  }
+}
+
+.project-repos-more-link:focus-visible {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-text);
+  text-decoration-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .folder-arrow {
+  .folder-arrow,
+  .project-repo-item,
+  .project-repo-arrow,
+  .project-repos-more-link {
     transition: none;
   }
 }
