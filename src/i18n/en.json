@@ -25,6 +25,11 @@
     "linkedin": "LinkedIn",
     "instagram": "Instagram"
   },
+  "currently": {
+    "title": "Currently",
+    "status": "Open to work · internship & full-time",
+    "location": "Pekanbaru, Indonesia · open to remote"
+  },
   "journey": {
     "title": "Journey",
     "unri": {
@@ -50,16 +55,33 @@
     "title": "Tech Stack"
   },
   "folders": {
-    "title": "Work & Credentials",
+    "title": "Projects",
     "clickToView": "Click to view",
     "projects": {
       "title": "Projects",
-      "countLabel": "4 items"
+      "countLabel": "5 items"
     },
     "certificates": {
       "title": "Certificates",
       "countLabel": "3 items"
     }
+  },
+  "repositories": {
+    "title": "Repositories",
+    "moreOnGitHub": "More on GitHub",
+    "items": {
+      "libraflow": "School library cataloging and borrowing system.",
+      "hppKalkulator": "Android COGS calculator app for small businesses.",
+      "inventarisBarang": "Web inventory app built during Diskominfo internship.",
+      "storyapp": "Android story sharing app built with Kotlin."
+    }
+  },
+  "certificatesSection": {
+    "title": "Certificates",
+    "moreCertificates": "More certificates",
+    "verify": "Verify",
+    "prevSlide": "Previous certificate",
+    "nextSlide": "Next certificate"
   },
   "modal": {
     "close": "Close",
@@ -95,6 +117,11 @@
         "title": "EyeWise",
         "desc": "Android app that scans users' eyes with CameraX, ML Kit Face Detection, and TensorFlow Lite to detect signs of fatigue, featuring screen time tracking and break alarms.",
         "role": "Mobile Developer (Android)"
+      },
+      "jobtrack": {
+        "title": "JobTrack",
+        "desc": "Web workspace for tracking job applications and tailoring CVs and cover letters to job descriptions with AI assistance and PDF export.",
+        "role": "Fullstack Web Developer"
       }
     }
   },

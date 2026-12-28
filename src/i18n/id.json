@@ -25,6 +25,11 @@
     "linkedin": "LinkedIn",
     "instagram": "Instagram"
   },
+  "currently": {
+    "title": "Saat Ini",
+    "status": "Terbuka untuk kerja · magang & penuh waktu",
+    "location": "Pekanbaru, Indonesia · terbuka untuk remote"
+  },
   "journey": {
     "title": "Perjalanan",
     "unri": {
@@ -50,16 +55,33 @@
     "title": "Tech Stack"
   },
   "folders": {
-    "title": "Karya & Sertifikat",
+    "title": "Proyek",
     "clickToView": "Klik untuk melihat",
     "projects": {
       "title": "Proyek",
-      "countLabel": "4 item"
+      "countLabel": "5 item"
     },
     "certificates": {
       "title": "Sertifikat",
       "countLabel": "3 item"
     }
+  },
+  "repositories": {
+    "title": "Repositori",
+    "moreOnGitHub": "Lainnya di GitHub",
+    "items": {
+      "libraflow": "Sistem pencatatan & peminjaman perpustakaan sekolah.",
+      "hppKalkulator": "Aplikasi Android kalkulator HPP untuk UMKM.",
+      "inventarisBarang": "Web inventaris barang hasil magang Diskominfo.",
+      "storyapp": "Aplikasi Android berbagi cerita dengan Kotlin."
+    }
+  },
+  "certificatesSection": {
+    "title": "Sertifikat",
+    "moreCertificates": "Sertifikat lainnya",
+    "verify": "Verifikasi",
+    "prevSlide": "Sertifikat sebelumnya",
+    "nextSlide": "Sertifikat berikutnya"
   },
   "modal": {
     "close": "Tutup",
@@ -95,6 +117,11 @@
         "title": "EyeWise",
         "desc": "Aplikasi Android yang memindai mata pengguna dengan CameraX, ML Kit Face Detection, dan TensorFlow Lite untuk mendeteksi tanda kelelahan, dilengkapi pelacak waktu layar dan alarm istirahat.",
         "role": "Mobile Developer (Android)"
+      },
+      "jobtrack": {
+        "title": "JobTrack",
+        "desc": "Aplikasi web untuk melacak lamaran kerja sekaligus menyesuaikan CV dan surat lamaran berdasarkan lowongan dengan bantuan AI dan ekspor PDF.",
+        "role": "Fullstack Web Developer"
       }
     }
   },

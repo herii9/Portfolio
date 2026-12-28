@@ -3,6 +3,8 @@
   inset: 0;
   z-index: 60;
   background-color: var(--overlay);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,15 +14,37 @@
 .modal-panel {
   position: relative;
   width: 100%;
-  max-width: 800px;
+  max-width: 920px;
   max-height: 85vh;
   overflow-y: auto;
+  overflow-x: hidden;
   background-color: var(--bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius-folder);
   padding: 24px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-panel--scatter {
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.modal-panel--scatter.is-gathering {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.modal-grid.is-scattered .modal-card {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .modal-grid.is-scattered .modal-card {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 .modal-header {
@@ -60,9 +84,22 @@
 }
 
 .modal-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
+}
+
+.modal-grid-slot {
+  width: calc((100% - 32px) / 3);
+  min-width: 0;
+  display: flex;
+  position: relative;
+}
+
+.modal-card-slot-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
 }
 
 @media (max-width: 639px) {
@@ -74,21 +111,22 @@
     padding: 20px;
   }
 
-  .modal-grid {
-    grid-template-columns: 1fr;
+  .modal-grid-slot {
+    width: 100%;
   }
 }
 
 .modal-card {
   width: 100%;
+  height: 100%;
   text-align: left;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 4px solid var(--card-border-color, var(--border));
   overflow: hidden;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-card-image-wrap {
@@ -134,7 +172,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .modal-card:hover {
-    border-color: var(--muted);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
   }
 
@@ -170,15 +207,15 @@
 }
 
 .modal-card-body {
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .modal-card-title {
   font-family: var(--font-serif);
-  font-size: var(--text-item);
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.3;
   color: var(--text);

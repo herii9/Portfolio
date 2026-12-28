@@ -7,7 +7,8 @@ export const projects = [
     image: '/images/project-ispo.webp',
     tech: ['Laravel', 'PHP', 'Blade', 'MySQL'],
     demoUrl: '',
-    githubUrl: 'https://github.com/herii9/Tugas-Akhir',
+    githubUrl: 'https://github.com/herii9/ISPO',
+    borderColor: '#C0DD97',
   },
   {
     id: 'self-order-cafe',
@@ -18,6 +19,7 @@ export const projects = [
     tech: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
     demoUrl: '',
     githubUrl: 'https://github.com/herii9/Self-Order-Cafe',
+    borderColor: '#FAC775',
   },
   {
     id: 'freshfish',
@@ -28,6 +30,7 @@ export const projects = [
     tech: ['Kotlin', 'Android', 'Retrofit', 'Room', 'ML API'],
     demoUrl: '',
     githubUrl: 'https://github.com/herii9/FreshFish',
+    borderColor: '#B5D4F4',
   },
   {
     id: 'eyewise',
@@ -37,6 +40,18 @@ export const projects = [
     image: '/images/project-eyewise.webp',
     tech: ['Kotlin', 'Android', 'TensorFlow Lite', 'CameraX', 'ML Kit', 'Firebase'],
     demoUrl: '',
-    githubUrl: 'https://github.com/herii9/Project-UAS-PPLM',
+    githubUrl: 'https://github.com/herii9/Eye-Wise',
+    borderColor: '#CECBF6',
+  },
+  {
+    id: 'jobtrack',
+    titleKey: 'projects.items.jobtrack.title',
+    descKey: 'projects.items.jobtrack.desc',
+    roleKey: 'projects.items.jobtrack.role',
+    image: '/images/project-jobtrack.webp',
+    tech: ['TypeScript', 'React', 'Tailwind CSS', 'Express', 'Prisma', 'OpenAI'],
+    demoUrl: '',
+    githubUrl: 'https://github.com/herii9/JobTrack',
+    borderColor: '#AFC0EE',
   },
 ];

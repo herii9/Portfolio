@@ -116,13 +116,13 @@ svg {
 }
 
 .section-title {
-  font-family: var(--font-serif);
-  font-size: var(--text-section);
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--text);
-  margin-bottom: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  margin-bottom: 18px;
 }
 
 @media (max-width: 639px) {

@@ -11,16 +11,16 @@ import { ContactLinks } from './components/ContactLinks/ContactLinks.jsx';
 import { JourneyTimeline } from './components/JourneyTimeline/JourneyTimeline.jsx';
 import { TechStackMarquee } from './components/TechStackMarquee/TechStackMarquee.jsx';
 import { FolderSection } from './components/FolderSection/FolderSection.jsx';
+import { CertificatesSection } from './components/CertificatesSection/CertificatesSection.jsx';
 import { FolderModal } from './components/FolderModal/FolderModal.jsx';
 import { Footer } from './components/Footer/Footer.jsx';
 import { journeyItems } from './data/journey.js';
 import { projects } from './data/projects.js';
+import { repositories } from './data/repositories.js';
 import { certificates } from './data/certificates.js';
 import { profile } from './data/profile.js';
 
-const DEFAULT_MODAL_ORIGIN = { x: 0, y: 0, scale: 0.92 };
-
-// Komponen utama yang mengatur layout halaman, tema, bahasa, TopBar, Lenis, dan modal folder
+// Komponen utama yang mengatur layout halaman, tema, bahasa, TopBar, Lenis, dan modal Projects
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { lang, toggleLang, t } = useI18n();
@@ -28,12 +28,10 @@ export default function App() {
   const avatarRef = useRef(null);
   const triggerRef = useRef(null);
   const [showTopBarAvatar, setShowTopBarAvatar] = useState(false);
-  const [activeFolder, setActiveFolder] = useState(null);
-  const [modalOrigin, setModalOrigin] = useState(DEFAULT_MODAL_ORIGIN);
+  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
 
-  const isModalOpen = Boolean(activeFolder);
-  const { scrollToTop } = useLenis({ disabled: reducedMotion || isModalOpen });
+  const { scrollToTop } = useLenis({ disabled: reducedMotion || isProjectsOpen });
 
   // Menghitung jeda antar kata agar total animasi blur reveal bio selesai dalam ~1 detik
   const introStepDelay = useMemo(() => {
@@ -54,11 +52,11 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [reducedMotion]);
 
-  // Mengunci scroll halaman belakang saat modal folder terbuka
+  // Mengunci scroll halaman belakang saat modal Projects terbuka
   useEffect(() => {
-    document.body.classList.toggle('modal-open', isModalOpen);
+    document.body.classList.toggle('modal-open', isProjectsOpen);
     return () => document.body.classList.remove('modal-open');
-  }, [isModalOpen]);
+  }, [isProjectsOpen]);
 
   // Memantau foto profil di Header untuk menampilkan/menyembunyikan avatar mata di TopBar
   // Memakai cek deterministik scrollY + getBoundingClientRect selain IntersectionObserver agar akurat saat load awal dan reload
@@ -110,28 +108,17 @@ export default function App() {
     [toggleTheme, reducedMotion]
   );
 
-  // Membuka modal folder dan menghitung titik asal animasi zoom dari posisi kartu folder yang diklik (F4)
-  const handleOpenFolder = useCallback((folderId, triggerEl) => {
+  // Membuka modal folder Projects dan menyimpan elemen tombol pemicu untuk mengembalikan fokus saat ditutup
+  const handleOpenProjects = useCallback((_folderId, triggerEl) => {
     triggerRef.current = triggerEl;
-    if (triggerEl && typeof triggerEl.getBoundingClientRect === 'function') {
-      const rect = triggerEl.getBoundingClientRect();
-      const x = rect.left + rect.width / 2 - window.innerWidth / 2;
-      const y = rect.top + rect.height / 2 - window.innerHeight / 2;
-      const targetWidth = Math.min(800, window.innerWidth - 40);
-      const scale = Math.max(0.25, Math.min(0.45, rect.width / targetWidth));
-      setModalOrigin({ x, y, scale });
-    } else {
-      setModalOrigin(DEFAULT_MODAL_ORIGIN);
-    }
-    setActiveFolder(folderId);
+    setIsProjectsOpen(true);
   }, []);
 
-  // Menutup modal folder aktif
-  const handleCloseModal = useCallback(() => {
-    setActiveFolder(null);
+  // Menutup modal folder Projects
+  const handleCloseProjects = useCallback(() => {
+    setIsProjectsOpen(false);
   }, []);
 
-  const activeItems = activeFolder === 'certificates' ? certificates : projects;
   const shouldAnimateIntro = !introDone && !reducedMotion;
 
   return (
@@ -171,9 +158,14 @@ export default function App() {
         <TechStackMarquee items={profile.techStack} t={t} />
         <FolderSection
           projectItems={projects}
-          certificateItems={certificates}
+          repoItems={repositories}
           reducedMotion={reducedMotion}
-          onOpenFolder={handleOpenFolder}
+          onOpenFolder={handleOpenProjects}
+          t={t}
+        />
+        <CertificatesSection
+          items={certificates}
+          reducedMotion={reducedMotion}
           t={t}
         />
       </main>
@@ -183,12 +175,11 @@ export default function App() {
         t={t}
       />
       <FolderModal
-        activeFolder={activeFolder}
-        items={activeItems}
-        origin={modalOrigin}
+        isOpen={isProjectsOpen}
+        items={projects}
         reducedMotion={reducedMotion}
         returnFocusRef={triggerRef}
-        onClose={handleCloseModal}
+        onClose={handleCloseProjects}
         t={t}
       />
     </div>
